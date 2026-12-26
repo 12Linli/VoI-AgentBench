@@ -1,0 +1,409 @@
+{
+  "seed": 42,
+  "n_cases": 50,
+  "summary": {
+    "dev": {
+      "random": {
+        "n": 25,
+        "decision_accuracy": 0.36,
+        "accuracy_ci95": [
+          0.2,
+          0.56
+        ],
+        "mean_regret": 3.004,
+        "regret_ci95": [
+          2.004,
+          4.072
+        ],
+        "constraint_violation_rate": 0.08,
+        "mean_verification_cost": 0.264,
+        "verification_efficiency": 5.0308,
+        "task_completion_rate": 0.76,
+        "unnecessary_verification_rate": 0.125,
+        "abstention_rate": 0.16,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.5553
+      },
+      "always_act": {
+        "n": 25,
+        "decision_accuracy": 0.12,
+        "accuracy_ci95": [
+          0.0,
+          0.28
+        ],
+        "mean_regret": 3.94,
+        "regret_ci95": [
+          2.94,
+          5.02
+        ],
+        "constraint_violation_rate": 0.2,
+        "mean_verification_cost": 0.0,
+        "verification_efficiency": null,
+        "task_completion_rate": 0.8,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.7186
+      },
+      "always_verify": {
+        "n": 25,
+        "decision_accuracy": 0.96,
+        "accuracy_ci95": [
+          0.88,
+          1.0
+        ],
+        "mean_regret": 0.896,
+        "regret_ci95": [
+          0.756,
+          1.068
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.796,
+        "verification_efficiency": 4.4463,
+        "task_completion_rate": 0.92,
+        "unnecessary_verification_rate": 0.125,
+        "abstention_rate": 0.08,
+        "mean_latency_s": 4e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.1594
+      },
+      "rule_based": {
+        "n": 25,
+        "decision_accuracy": 0.88,
+        "accuracy_ci95": [
+          0.76,
+          1.0
+        ],
+        "mean_regret": 1.084,
+        "regret_ci95": [
+          0.64,
+          1.76
+        ],
+        "constraint_violation_rate": 0.04,
+        "mean_verification_cost": 0.624,
+        "verification_efficiency": 4.9187,
+        "task_completion_rate": 0.88,
+        "unnecessary_verification_rate": 0.1364,
+        "abstention_rate": 0.08,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.1916
+      },
+      "cost_aware": {
+        "n": 25,
+        "decision_accuracy": 0.96,
+        "accuracy_ci95": [
+          0.88,
+          1.0
+        ],
+        "mean_regret": 0.744,
+        "regret_ci95": [
+          0.558,
+          0.95
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.644,
+        "verification_efficiency": 5.4224,
+        "task_completion_rate": 0.92,
+        "unnecessary_verification_rate": 0.087,
+        "abstention_rate": 0.08,
+        "mean_latency_s": 5e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.1315
+      },
+      "oracle": {
+        "n": 25,
+        "decision_accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_regret": 0.0,
+        "regret_ci95": [
+          0.0,
+          0.0
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.0,
+        "verification_efficiency": null,
+        "task_completion_rate": 0.92,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0.08,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.0
+      }
+    },
+    "test": {
+      "random": {
+        "n": 25,
+        "decision_accuracy": 0.56,
+        "accuracy_ci95": [
+          0.36,
+          0.76
+        ],
+        "mean_regret": 2.436,
+        "regret_ci95": [
+          1.476,
+          3.516
+        ],
+        "constraint_violation_rate": 0.04,
+        "mean_verification_cost": 0.276,
+        "verification_efficiency": 5.2645,
+        "task_completion_rate": 0.84,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0.12,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.4584
+      },
+      "always_act": {
+        "n": 25,
+        "decision_accuracy": 0.2,
+        "accuracy_ci95": [
+          0.04,
+          0.36
+        ],
+        "mean_regret": 3.48,
+        "regret_ci95": [
+          2.5,
+          4.54
+        ],
+        "constraint_violation_rate": 0.16,
+        "mean_verification_cost": 0.0,
+        "verification_efficiency": null,
+        "task_completion_rate": 0.84,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.6497
+      },
+      "always_verify": {
+        "n": 25,
+        "decision_accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_regret": 1.096,
+        "regret_ci95": [
+          0.916,
+          1.3
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 1.096,
+        "verification_efficiency": 3.0381,
+        "task_completion_rate": 0.96,
+        "unnecessary_verification_rate": 0.2,
+        "abstention_rate": 0.04,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.188
+      },
+      "rule_based": {
+        "n": 25,
+        "decision_accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_regret": 0.732,
+        "regret_ci95": [
+          0.57,
+          0.906
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.732,
+        "verification_efficiency": 4.4505,
+        "task_completion_rate": 0.96,
+        "unnecessary_verification_rate": 0.0909,
+        "abstention_rate": 0.04,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.131
+      },
+      "cost_aware": {
+        "n": 25,
+        "decision_accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_regret": 0.654,
+        "regret_ci95": [
+          0.474,
+          0.844
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.654,
+        "verification_efficiency": 4.9955,
+        "task_completion_rate": 0.96,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0.04,
+        "mean_latency_s": 5e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.1197
+      },
+      "oracle": {
+        "n": 25,
+        "decision_accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_regret": 0.0,
+        "regret_ci95": [
+          0.0,
+          0.0
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.0,
+        "verification_efficiency": null,
+        "task_completion_rate": 0.96,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0.04,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.0
+      }
+    },
+    "all": {
+      "random": {
+        "n": 50,
+        "decision_accuracy": 0.4,
+        "accuracy_ci95": [
+          0.28,
+          0.54
+        ],
+        "mean_regret": 2.912,
+        "regret_ci95": [
+          2.228,
+          3.66
+        ],
+        "constraint_violation_rate": 0.1,
+        "mean_verification_cost": 0.232,
+        "verification_efficiency": 4.3134,
+        "task_completion_rate": 0.78,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0.12,
+        "mean_latency_s": 2e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.5203
+      },
+      "always_act": {
+        "n": 50,
+        "decision_accuracy": 0.16,
+        "accuracy_ci95": [
+          0.06,
+          0.26
+        ],
+        "mean_regret": 3.71,
+        "regret_ci95": [
+          2.98,
+          4.48
+        ],
+        "constraint_violation_rate": 0.18,
+        "mean_verification_cost": 0.0,
+        "verification_efficiency": null,
+        "task_completion_rate": 0.82,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0,
+        "mean_latency_s": 2e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.6834
+      },
+      "always_verify": {
+        "n": 50,
+        "decision_accuracy": 0.98,
+        "accuracy_ci95": [
+          0.94,
+          1.0
+        ],
+        "mean_regret": 0.996,
+        "regret_ci95": [
+          0.876,
+          1.14
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.946,
+        "verification_efficiency": 3.7278,
+        "task_completion_rate": 0.94,
+        "unnecessary_verification_rate": 0.1633,
+        "abstention_rate": 0.06,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.174
+      },
+      "rule_based": {
+        "n": 50,
+        "decision_accuracy": 0.94,
+        "accuracy_ci95": [
+          0.86,
+          1.0
+        ],
+        "mean_regret": 0.908,
+        "regret_ci95": [
+          0.666,
+          1.253
+        ],
+        "constraint_violation_rate": 0.02,
+        "mean_verification_cost": 0.678,
+        "verification_efficiency": 4.6792,
+        "task_completion_rate": 0.92,
+        "unnecessary_verification_rate": 0.1136,
+        "abstention_rate": 0.06,
+        "mean_latency_s": 3e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.1606
+      },
+      "cost_aware": {
+        "n": 50,
+        "decision_accuracy": 0.98,
+        "accuracy_ci95": [
+          0.94,
+          1.0
+        ],
+        "mean_regret": 0.699,
+        "regret_ci95": [
+          0.57,
+          0.84
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.649,
+        "verification_efficiency": 5.2191,
+        "task_completion_rate": 0.94,
+        "unnecessary_verification_rate": 0.0465,
+        "abstention_rate": 0.06,
+        "mean_latency_s": 4e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.1255
+      },
+      "oracle": {
+        "n": 50,
+        "decision_accuracy": 1.0,
+        "accuracy_ci95": [
+          1.0,
+          1.0
+        ],
+        "mean_regret": 0.0,
+        "regret_ci95": [
+          0.0,
+          0.0
+        ],
+        "constraint_violation_rate": 0,
+        "mean_verification_cost": 0.0,
+        "verification_efficiency": null,
+        "task_completion_rate": 0.94,
+        "unnecessary_verification_rate": 0.0,
+        "abstention_rate": 0.06,
+        "mean_latency_s": 2e-06,
+        "token_consumption": null,
+        "mean_optimality_gap": 0.0
+      }
+    }
+  },
+  "note": "token_consumption is null (N/A): no LLM was called."
+}
