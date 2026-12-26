@@ -1,0 +1,74 @@
+{
+  "version": "0.3.0",
+  "summary": {
+    "dev": {
+      "verify_only__always": {
+        "n": 25,
+        "correct": 24,
+        "decision_accuracy": 0.96,
+        "mean_regret": 0.896,
+        "mean_info_cost": 0.796,
+        "constraint_violation_rate": 0
+      },
+      "verify_only__threshold": {
+        "n": 25,
+        "correct": 24,
+        "decision_accuracy": 0.96,
+        "mean_regret": 0.856,
+        "mean_info_cost": 0.756,
+        "constraint_violation_rate": 0
+      },
+      "cheapest__always": {
+        "n": 25,
+        "correct": 24,
+        "decision_accuracy": 0.96,
+        "mean_regret": 0.784,
+        "mean_info_cost": 0.684,
+        "constraint_violation_rate": 0
+      },
+      "cheapest__threshold": {
+        "n": 25,
+        "correct": 24,
+        "decision_accuracy": 0.96,
+        "mean_regret": 0.744,
+        "mean_info_cost": 0.644,
+        "constraint_violation_rate": 0
+      }
+    },
+    "test": {
+      "verify_only__always": {
+        "n": 25,
+        "correct": 25,
+        "decision_accuracy": 1,
+        "mean_regret": 1.096,
+        "mean_info_cost": 1.096,
+        "constraint_violation_rate": 0
+      },
+      "verify_only__threshold": {
+        "n": 25,
+        "correct": 25,
+        "decision_accuracy": 1,
+        "mean_regret": 0.8,
+        "mean_info_cost": 0.8,
+        "constraint_violation_rate": 0
+      },
+      "cheapest__always": {
+        "n": 25,
+        "correct": 25,
+        "decision_accuracy": 1,
+        "mean_regret": 0.92,
+        "mean_info_cost": 0.92,
+        "constraint_violation_rate": 0
+      },
+      "cheapest__threshold": {
+        "n": 25,
+        "correct": 25,
+        "decision_accuracy": 1,
+        "mean_regret": 0.654,
+        "mean_info_cost": 0.654,
+        "constraint_violation_rate": 0
+      }
+    }
+  },
+  "note": "Synthetic cases, perfect reveal, no LLM called. verify_only__always == always_verify and cheapest__threshold == cost_aware per case."
+}

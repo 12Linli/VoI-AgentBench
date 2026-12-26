@@ -17,7 +17,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 4.747002094518393e-06,
+    "latency_s": 4.37699998201424e-06,
     "token_consumption": null,
     "optimality_gap": 0.5385,
     "split": "all"
@@ -40,7 +40,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 3.6659985198639333e-06,
+    "latency_s": 3.9759999594934925e-06,
     "token_consumption": null,
     "optimality_gap": 0.1667,
     "split": "all"
@@ -63,7 +63,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.934997610282153e-06,
+    "latency_s": 2.443000028051756e-06,
     "token_consumption": null,
     "optimality_gap": 0.3333,
     "split": "all"
@@ -86,7 +86,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": true,
-    "latency_s": 9.610012057237327e-07,
+    "latency_s": 1.301999986935698e-06,
     "token_consumption": null,
     "optimality_gap": 1.0,
     "split": "all"
@@ -109,7 +109,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 4.646997695090249e-06,
+    "latency_s": 4.7569999992447265e-06,
     "token_consumption": null,
     "optimality_gap": 0.4286,
     "split": "all"
@@ -132,7 +132,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.0330007828306407e-06,
+    "latency_s": 2.184000038596423e-06,
     "token_consumption": null,
     "optimality_gap": 0.8333,
     "split": "all"
@@ -155,7 +155,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": true,
-    "latency_s": 5.410001904238015e-07,
+    "latency_s": 6.409999855350179e-07,
     "token_consumption": null,
     "optimality_gap": 1.0,
     "split": "all"
@@ -178,7 +178,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": true,
-    "latency_s": 6.010013748891652e-07,
+    "latency_s": 7.209999921542476e-07,
     "token_consumption": null,
     "optimality_gap": 1.0,
     "split": "all"
@@ -201,7 +201,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.0030020095873624e-06,
+    "latency_s": 1.6320000213454477e-06,
     "token_consumption": null,
     "optimality_gap": null,
     "split": "all"
@@ -224,7 +224,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.2329986677505076e-06,
+    "latency_s": 2.1529999685299117e-06,
     "token_consumption": null,
     "optimality_gap": 0.8333,
     "split": "all"
@@ -247,7 +247,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.0229999790899456e-06,
+    "latency_s": 1.963000045179797e-06,
     "token_consumption": null,
     "optimality_gap": 0.6923,
     "split": "all"
@@ -270,7 +270,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.3129978217184544e-06,
+    "latency_s": 2.1330000095076684e-06,
     "token_consumption": null,
     "optimality_gap": 0.5,
     "split": "all"
@@ -293,7 +293,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.962001988431439e-06,
+    "latency_s": 1.712999960545858e-06,
     "token_consumption": null,
     "optimality_gap": 0.5833,
     "split": "all"
@@ -316,7 +316,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.7730017134454101e-06,
+    "latency_s": 2.2529999910148035e-06,
     "token_consumption": null,
     "optimality_gap": 0.4615,
     "split": "all"
@@ -339,7 +339,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.46299896389246e-06,
+    "latency_s": 1.5920000464575423e-06,
     "token_consumption": null,
     "optimality_gap": 0.6923,
     "split": "all"
@@ -362,7 +362,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.0229999790899456e-06,
+    "latency_s": 1.6120000054797856e-06,
     "token_consumption": null,
     "optimality_gap": 0.75,
     "split": "all"
@@ -385,7 +385,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 2.043001586571336e-06,
+    "latency_s": 1.8529999579186551e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -408,7 +408,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.4219986042007804e-06,
+    "latency_s": 1.07199997501084e-06,
     "token_consumption": null,
     "optimality_gap": 1.3636,
     "split": "all"
@@ -431,7 +431,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": true,
-    "latency_s": 5.9100057114847e-07,
+    "latency_s": 5.300000225361146e-07,
     "token_consumption": null,
     "optimality_gap": 1.0,
     "split": "all"
@@ -454,7 +454,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": true,
-    "latency_s": 4.5100023271515965e-07,
+    "latency_s": 3.799999603870674e-07,
     "token_consumption": null,
     "optimality_gap": 1.0,
     "split": "all"
@@ -477,7 +477,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 2.3040011001285166e-06,
+    "latency_s": 1.9930000121348712e-06,
     "token_consumption": null,
     "optimality_gap": 1.4,
     "split": "all"
@@ -500,7 +500,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.87299883691594e-06,
+    "latency_s": 1.7130000173892768e-06,
     "token_consumption": null,
     "optimality_gap": null,
     "split": "all"
@@ -523,7 +523,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 2.144002792192623e-06,
+    "latency_s": 1.64199997243486e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -546,7 +546,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.682001311564818e-06,
+    "latency_s": 1.5219999909277249e-06,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -569,7 +569,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.962001988431439e-06,
+    "latency_s": 1.6729999856579525e-06,
     "token_consumption": null,
     "optimality_gap": 0.4545,
     "split": "all"
@@ -592,7 +592,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.953001628862694e-06,
+    "latency_s": 1.98300000420204e-06,
     "token_consumption": null,
     "optimality_gap": 0.5833,
     "split": "all"
@@ -615,7 +615,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.9420003809500486e-06,
+    "latency_s": 1.6820000041661842e-06,
     "token_consumption": null,
     "optimality_gap": 0.3846,
     "split": "all"
@@ -638,7 +638,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.9430008251219988e-06,
+    "latency_s": 1.6019999975469545e-06,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -661,7 +661,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.7519996617920697e-06,
+    "latency_s": 1.633000010770047e-06,
     "token_consumption": null,
     "optimality_gap": 2.25,
     "split": "all"
@@ -684,7 +684,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.6229969332925975e-06,
+    "latency_s": 1.7630000002100132e-06,
     "token_consumption": null,
     "optimality_gap": 0.1667,
     "split": "all"
@@ -707,7 +707,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.3960998330730945e-05,
+    "latency_s": 1.3910999996369355e-05,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -730,7 +730,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 4.0959967009257525e-06,
+    "latency_s": 3.1249999778992787e-06,
     "token_consumption": null,
     "optimality_gap": 0.5385,
     "split": "all"
@@ -753,7 +753,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 3.1240015232469887e-06,
+    "latency_s": 3.1440000043403415e-06,
     "token_consumption": null,
     "optimality_gap": 0.1667,
     "split": "all"
@@ -776,7 +776,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.444001438561827e-06,
+    "latency_s": 2.824999967288022e-06,
     "token_consumption": null,
     "optimality_gap": 0.3333,
     "split": "all"
@@ -799,7 +799,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 3.435001417528838e-06,
+    "latency_s": 2.955000013571407e-06,
     "token_consumption": null,
     "optimality_gap": 0.2667,
     "split": "all"
@@ -822,7 +822,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 3.4759978007059544e-06,
+    "latency_s": 2.633999997669889e-06,
     "token_consumption": null,
     "optimality_gap": 0.8,
     "split": "all"
@@ -845,7 +845,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.434000634821132e-06,
+    "latency_s": 2.4139999936778622e-06,
     "token_consumption": null,
     "optimality_gap": 0.4286,
     "split": "all"
@@ -868,7 +868,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.7140013116877526e-06,
+    "latency_s": 2.3139999711929704e-06,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -891,7 +891,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.654000127222389e-06,
+    "latency_s": 2.332999997634033e-06,
     "token_consumption": null,
     "optimality_gap": 0.8333,
     "split": "all"
@@ -914,7 +914,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.0229999790899456e-06,
+    "latency_s": 2.304000020103558e-06,
     "token_consumption": null,
     "optimality_gap": 0.5455,
     "split": "all"
@@ -937,7 +937,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.143002348020673e-06,
+    "latency_s": 1.2398000023949862e-05,
     "token_consumption": null,
     "optimality_gap": 2.0,
     "split": "all"
@@ -960,7 +960,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.8229984561912715e-06,
+    "latency_s": 2.0329999870227766e-06,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -983,7 +983,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.7230013327207416e-06,
+    "latency_s": 2.4339999527001055e-06,
     "token_consumption": null,
     "optimality_gap": 0.6,
     "split": "all"
@@ -1006,7 +1006,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.8930004443973303e-06,
+    "latency_s": 2.1939999896858353e-06,
     "token_consumption": null,
     "optimality_gap": 0.5,
     "split": "all"
@@ -1029,7 +1029,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.472002622904256e-06,
+    "latency_s": 1.7729999512994254e-06,
     "token_consumption": null,
     "optimality_gap": null,
     "split": "all"
@@ -1052,7 +1052,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.2940002963878214e-06,
+    "latency_s": 2.092999977776344e-06,
     "token_consumption": null,
     "optimality_gap": 0.4167,
     "split": "all"
@@ -1075,7 +1075,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.062999556073919e-06,
+    "latency_s": 1.5619999658156303e-06,
     "token_consumption": null,
     "optimality_gap": 0.8333,
     "split": "all"
@@ -1098,7 +1098,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.9129984138999134e-06,
+    "latency_s": 1.863000022694905e-06,
     "token_consumption": null,
     "optimality_gap": 0.6923,
     "split": "all"
@@ -1121,7 +1121,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.0330007828306407e-06,
+    "latency_s": 1.8020000425167382e-06,
     "token_consumption": null,
     "optimality_gap": 1.6,
     "split": "all"
@@ -1144,7 +1144,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.163000317523256e-06,
+    "latency_s": 1.7419999949197518e-06,
     "token_consumption": null,
     "optimality_gap": 0.5,
     "split": "all"
@@ -1167,7 +1167,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.2429994714912027e-06,
+    "latency_s": 1.503000021330081e-06,
     "token_consumption": null,
     "optimality_gap": 0.5833,
     "split": "all"
@@ -1190,7 +1190,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.853000867413357e-06,
+    "latency_s": 1.972999996269209e-06,
     "token_consumption": null,
     "optimality_gap": 0.4615,
     "split": "all"
@@ -1213,7 +1213,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.044002030743286e-06,
+    "latency_s": 1.4720000081069884e-06,
     "token_consumption": null,
     "optimality_gap": 0.6923,
     "split": "all"
@@ -1236,7 +1236,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.7029997252393514e-06,
+    "latency_s": 1.4719999512635695e-06,
     "token_consumption": null,
     "optimality_gap": 0.75,
     "split": "all"
@@ -1259,7 +1259,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.6230005712714046e-06,
+    "latency_s": 1.7730000081428443e-06,
     "token_consumption": null,
     "optimality_gap": null,
     "split": "all"
@@ -1282,7 +1282,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.7829988792072982e-06,
+    "latency_s": 1.7130000173892768e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -1305,7 +1305,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.5520017768722028e-06,
+    "latency_s": 1.552000014726218e-06,
     "token_consumption": null,
     "optimality_gap": 1.3636,
     "split": "all"
@@ -1328,7 +1328,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.8130012904293835e-06,
+    "latency_s": 1.6630000345685403e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -1351,7 +1351,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.5020013961475343e-06,
+    "latency_s": 1.7020000200318464e-06,
     "token_consumption": null,
     "optimality_gap": 1.3636,
     "split": "all"
@@ -1374,7 +1374,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.682001311564818e-06,
+    "latency_s": 1.623000002837216e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -1397,7 +1397,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.7829988792072982e-06,
+    "latency_s": 1.6019999975469545e-06,
     "token_consumption": null,
     "optimality_gap": 1.3077,
     "split": "all"
@@ -1420,7 +1420,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.7519996617920697e-06,
+    "latency_s": 1.5020000319054816e-06,
     "token_consumption": null,
     "optimality_gap": 1.4,
     "split": "all"
@@ -1443,7 +1443,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.6520025383215398e-06,
+    "latency_s": 1.3819999935549276e-06,
     "token_consumption": null,
     "optimality_gap": null,
     "split": "all"
@@ -1466,7 +1466,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 1.8829996406566352e-06,
+    "latency_s": 1.5819999816812924e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -1489,7 +1489,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.5219993656501174e-06,
+    "latency_s": 1.5730000200164795e-06,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -1512,7 +1512,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.4929973985999823e-06,
+    "latency_s": 1.4229999578674324e-06,
     "token_consumption": null,
     "optimality_gap": 0.4545,
     "split": "all"
@@ -1535,7 +1535,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.4619981811847538e-06,
+    "latency_s": 1.4329999658002635e-06,
     "token_consumption": null,
     "optimality_gap": 0.5833,
     "split": "all"
@@ -1558,7 +1558,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.4920005924068391e-06,
+    "latency_s": 1.4120000173534208e-06,
     "token_consumption": null,
     "optimality_gap": 0.6364,
     "split": "all"
@@ -1581,7 +1581,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.9330000213813037e-06,
+    "latency_s": 1.5719999737484613e-06,
     "token_consumption": null,
     "optimality_gap": 0.3846,
     "split": "all"
@@ -1604,7 +1604,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.9030012481380254e-06,
+    "latency_s": 1.5530000041508174e-06,
     "token_consumption": null,
     "optimality_gap": 0.6667,
     "split": "all"
@@ -1627,7 +1627,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.5019977581687272e-06,
+    "latency_s": 1.3920000014877587e-06,
     "token_consumption": null,
     "optimality_gap": 2.25,
     "split": "all"
@@ -1650,7 +1650,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 1.7130005289800465e-06,
+    "latency_s": 1.7219999790540896e-06,
     "token_consumption": null,
     "optimality_gap": 0.1667,
     "split": "all"
@@ -1673,7 +1673,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 3.335000656079501e-06,
+    "latency_s": 2.4139999936778622e-06,
     "token_consumption": null,
     "optimality_gap": 0.4545,
     "split": "all"
@@ -1696,7 +1696,7 @@
     "verification_efficiency": null,
     "completed": false,
     "abstained": false,
-    "latency_s": 2.5839981390163302e-06,
+    "latency_s": 2.514000016162754e-06,
     "token_consumption": null,
     "optimality_gap": 1.3333,
     "split": "all"
@@ -1719,7 +1719,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.163000317523256e-06,
+    "latency_s": 1.9230000134484726e-06,
     "token_consumption": null,
     "optimality_gap": 0.4545,
     "split": "all"
@@ -1742,7 +1742,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.082997525576502e-06,
+    "latency_s": 1.772000018718245e-06,
     "token_consumption": null,
     "optimality_gap": 0.1667,
     "split": "all"
@@ -1765,7 +1765,7 @@
     "verification_efficiency": null,
     "completed": true,
     "abstained": false,
-    "latency_s": 2.543998562032357e-06,
+    "latency_s": 2.4830000029396615e-06,
     "token_consumption": null,
     "optimality_gap": 0.4545,
     "split": "all"

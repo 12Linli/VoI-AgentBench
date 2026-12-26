@@ -1,33 +1,81 @@
 from __future__ import annotations
 import csv, json, random
 from pathlib import Path
+from . import __version__
 from .cases import CASES, validate_cases, split_cases
 from .policies import POLICIES
 from .metrics import score, aggregate
+from .providers import PROMPT_VERSION
+
+SPLIT_RULE = ("deterministic stratified dev/test split: alternating cases "
+              "within each category (dev = even positions, test = odd), "
+              "25/25, disjoint ids; 'all' is the full 50-case set")
+
 
 def run(seed: int = 42, out_dir: str | Path = "results") -> dict:
+    """Run all baselines and write per-case rows + summary to ``out_dir``.
+
+    Each split (dev, test, all) is an independent run: the RNG is reset to
+    ``seed`` for every (split, policy) pair, preserving the historical
+    random streams and summary numbers. Because of that, rows for one split
+    cannot be recovered by filtering another split's rows (the random
+    policy draws differ). Two row files are therefore written from the
+    same computation, without any resampling at export time:
+
+    - ``per_case.csv``: the ``all`` run only (300 rows, split=all),
+      unchanged field order and semantics.
+    - ``per_case_by_split.csv``: the actual dev and test runs
+      (150 + 150 rows, split=dev/test). Use this file to recompute the
+      dev/test summary numbers row by row.
+
+    ``failures.json`` keeps its historical all-run semantics;
+    ``failures_by_split.json`` is the matching dev+test failure list.
+    """
     validate_cases()
     dev, test = split_cases()
     splits = {"dev": dev, "test": test, "all": CASES}
-    all_rows, summary = [], {}
+    rows_by_split: dict[str, list[dict]] = {}
+    summary = {}
     for split_name, cases in splits.items():
         summary[split_name] = {}
+        rows_by_split[split_name] = []
         for policy in POLICIES:
             rng = random.Random(seed)  # same seed per policy: fair + reproducible
             rows = [score(c, policy.run(c, rng)) for c in cases]
             for r in rows:
                 r["split"] = split_name
-            if split_name == "all":
-                all_rows += rows
+            rows_by_split[split_name] += rows
             summary[split_name][policy.name] = aggregate(rows, seed=seed)
-    failures = [r for r in all_rows if not r["correct"] or r["constraint_violation"]]
+    all_rows = rows_by_split["all"]
+    by_split_rows = rows_by_split["dev"] + rows_by_split["test"]
+
+    def failures(rows):
+        return [r for r in rows if not r["correct"] or r["constraint_violation"]]
+
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(
         {"seed": seed, "n_cases": len(CASES), "summary": summary,
-         "note": "token_consumption is null (N/A): no LLM was called."}, indent=2))
-    with open(out / "per_case.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(all_rows[0].keys())); w.writeheader(); w.writerows(all_rows)
-    (out / "failures.json").write_text(json.dumps(failures, indent=2))
+         "version": __version__, "prompt_version": PROMPT_VERSION,
+         "split_rule": SPLIT_RULE,
+         "generated_by": f"python scripts/run_experiment.py {seed}",
+         "per_case_files": {
+             "all": "per_case.csv (split=all rows only)",
+             "dev_test": "per_case_by_split.csv (actual dev and test runs; "
+                         "use this to recompute dev/test summaries)"},
+         "note": "token_consumption is null (N/A): no LLM was called."},
+        indent=2) + "\n")
+
+    def write_csv(path, rows):
+        with open(path, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader(); w.writerows(rows)
+
+    write_csv(out / "per_case.csv", all_rows)
+    write_csv(out / "per_case_by_split.csv", by_split_rows)
+    (out / "failures.json").write_text(
+        json.dumps(failures(all_rows), indent=2) + "\n")
+    (out / "failures_by_split.json").write_text(
+        json.dumps(failures(by_split_rows), indent=2) + "\n")
     _chart(out / "accuracy.svg", summary["test"], "decision_accuracy",
            "Decision accuracy (test split, n=25)", ymax=1.0)
     _chart(out / "regret.svg", summary["test"], "mean_regret",

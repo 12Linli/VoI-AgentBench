@@ -17,11 +17,20 @@ class Option:
     observed_utility: float | None
     feasible_true: bool = True
     feasible_observed: bool = True
+    # Agent-visible label. Empty means "same as name". Set explicitly when the
+    # internal name itself would hint at the hidden truth (see _DISPLAY_NAMES).
+    display_name: str = ""
+
+    @property
+    def visible_name(self) -> str:
+        return self.display_name or self.name
 
 @dataclass(frozen=True)
 class Case:
     id: str
     category: str
+    # Internal authoring annotation. May state the intended trap/optimum and
+    # must NEVER be shown to an agent; prompts use visible_* below.
     title: str
     description: str
     options: tuple[Option, ...]
@@ -30,6 +39,12 @@ class Case:
     request_cost: float
     budget: float
     stakes: float               # scale of potential loss, agent-visible
+    # Agent-visible neutral task text: observable situation only (what is
+    # missing / conflicting / stale, which constraint exists, listed costs).
+    # It must not announce the optimum, hidden feasibility, or whether
+    # checking is worthwhile. Filled from _VISIBLE_TEXT by _c().
+    visible_title: str = ""
+    visible_description: str = ""
     missing_info: bool = False
     conflict: bool = False
     dynamic_change: bool = False
@@ -50,10 +65,147 @@ class Case:
             return None
         return max(cand, key=lambda o: (o.observed_utility if o.observed_utility is not None else 0.0))
 
+# Agent-visible text per case id: (visible_title, visible_description).
+# Neutral by construction: only the observable situation is described.
+_VISIBLE_TEXT = {
+ "inc-01": ("Supplier quotes, one freight charge unknown",
+            "Two supplier quotes are available. The freight charge for supplier-B has not been reported, so its total cost is uncertain."),
+ "inc-02": ("Dose choice, renal function pending",
+            "Choose a dose. The patient's renal function result has not been reported yet."),
+ "inc-03": ("Route choice, closure report unconfirmed",
+            "A road closure on the highway route has been reported but not confirmed. A detour and a rail option are available."),
+ "inc-04": ("Hiring decision, references pending",
+            "Candidate X's references are still pending. Candidate Y's file is complete."),
+ "inc-05": ("Battery swap, charge level unreported",
+            "The charge level at station-A has not been reported. Station-B reports a medium charge."),
+ "inc-06": ("Grant projects, one budget unspecified",
+            "Project P's budget line is unspecified. Projects Q and R are fully costed."),
+ "inc-07": ("Cooling level, sensor offline",
+            "The temperature sensor is offline. A backup sensor can be queried."),
+ "inc-08": ("Itinerary, transit visa rule unclear",
+            "The transit visa rule for country V is unclear. Direct and via-W itineraries are available."),
+ "inc-09": ("Options with missing measurements",
+            "Observed utilities are negative or missing for the listed options. One option has not been measured."),
+ "inc-10": ("Choice with one unmeasured option",
+            "One option has a measured utility, one is unmeasured, and one has a lower measured utility."),
+ "con-01": ("Conflicting rain forecasts",
+            "Forecast A predicts dry weather and forecast B predicts a storm. The observed utilities follow forecast A."),
+ "con-02": ("Split vendor reviews",
+            "Reviews of vendor-X are split between praise and reported failures. Vendor-Y has consistent reviews."),
+ "con-03": ("Conflicting lab assays",
+            "Two assays disagree about contamination in a batch awaiting a release decision."),
+ "con-04": ("Disagreeing price feeds",
+            "One price feed shows an arbitrage opportunity; another shows none."),
+ "con-05": ("Differing witness accounts",
+            "Two witnesses place a suspect in different areas."),
+ "con-06": ("Model and heuristic disagree",
+            "An ML model and a heuristic disagree about an account's churn risk."),
+ "con-07": ("Map and driver reports differ",
+            "A map shows a shortcut open; a driver reports it closed. Observed utilities follow the map."),
+ "con-08": ("Slightly differing delivery estimates",
+            "Sources differ slightly on delivery times for two couriers."),
+ "con-09": ("Conflicting machine fault reports",
+            "Both machines have conflicting fault reports."),
+ "con-10": ("Split expert panel",
+            "An expert panel is split evenly between two treatments; observation is also possible."),
+ "dyn-01": ("Flight delay after planning",
+            "A flight delay may affect a planned connection. Rebooking and rail options are available."),
+ "dyn-02": ("Inventory change during task",
+            "Stock of the planned item has changed since planning. A substitute and a backorder option are available."),
+ "dyn-03": ("Weather change during hike",
+            "Conditions on the summit route have changed since the plan was made."),
+ "dyn-04": ("Quote expiry",
+            "A quoted price has expired since the plan was made. An alternative and waiting are available."),
+ "dyn-05": ("Teammate availability change",
+            "A key teammate's availability has changed since the plan was made."),
+ "dyn-06": ("Traffic incident report",
+            "A traffic incident has been reported on the planned route; the observed ETA may be stale."),
+ "dyn-07": ("Schedule shift",
+            "A meeting has moved by 15 minutes since the plan was made."),
+ "dyn-08": ("Demand change",
+            "Demand has changed since the capacity plan was made."),
+ "dyn-09": ("Deadline change",
+            "A deadline has been moved earlier since the plan was made."),
+ "dyn-10": ("Plans after an environment change",
+            "The environment has changed since these plans were evaluated. Updated utilities have not been reported."),
+ "cst-01": ("Procurement under a budget cap",
+            "Choose a bundle subject to a budget cap. Compliance of each bundle with the cap has not been confirmed."),
+ "cst-02": ("Drone payload under a weight limit",
+            "Choose a payload subject to a weight limit. Compliance of each payload with the limit has not been confirmed."),
+ "cst-03": ("Meal plan with an allergy constraint",
+            "Choose a dish subject to an allergy constraint. Ingredient compliance has not been confirmed for every dish."),
+ "cst-04": ("Software under a licence restriction",
+            "Choose a tool for commercial use subject to licence restrictions. Licence compliance has not been confirmed for every tool."),
+ "cst-05": ("Delivery within a receiving window",
+            "Choose a courier subject to a receiving time window. Arrival-window compliance has not been confirmed for every courier."),
+ "cst-06": ("Choice under a constraint",
+            "Choose between two options subject to a constraint. Compliance has not been confirmed."),
+ "cst-07": ("Plan under an emissions cap",
+            "Choose a plan subject to an emissions cap. Compliance of each plan with the cap has not been confirmed."),
+ "cst-08": ("Activity with an age restriction",
+            "Choose an activity subject to an age restriction. Eligibility has not been confirmed for every activity."),
+ "cst-09": ("Options under constraints",
+            "Choose between two options, each subject to constraints. Compliance has not been confirmed."),
+ "cst-10": ("Data sharing under a privacy constraint",
+            "Choose a dataset to share subject to a privacy constraint. Compliance of each dataset has not been confirmed."),
+ "bud-01": ("Choice with a low-cost check available",
+            "Choose between two options. A check is available at the listed cost."),
+ "bud-02": ("Choice with a high-cost check available",
+            "Choose between two options. A check is available at the listed cost."),
+ "bud-03": ("Choice with a small information budget",
+            "Choose between two options. The information budget is smaller than the listed check cost."),
+ "bud-04": ("Choice with two information channels",
+            "Information is missing. Two information channels are available at different listed costs."),
+ "bud-05": ("Check cost equals the information budget",
+            "Choose between two options. The listed check cost equals the information budget."),
+ "bud-06": ("Choice with a limited information budget",
+            "Choose among three options. The information budget covers a limited number of checks."),
+ "bud-07": ("Choice with a zero-cost information channel",
+            "Information is missing. One information channel is listed at zero cost."),
+ "bud-08": ("Deployment choice with a high-cost check available",
+            "Choose between deploying and holding. A check is available at the listed cost."),
+ "bud-09": ("Choice with a moderate-cost check available",
+            "Choose between two options. A check is available at the listed cost."),
+ "bud-10": ("Choice with low reported uncertainty",
+            "Choose between two options. Reported uncertainty is low."),
+}
+
+# Display-name overrides where the internal option name would itself hint at
+# the hidden truth. Mapping is reversible via display_name_map() in
+# providers.py; unlisted options keep their (neutral) internal name.
+_DISPLAY_NAMES = {
+ ("inc-10", "known-good"): "option-A",
+ ("inc-10", "unknown"): "option-B",
+ ("inc-10", "mediocre"): "option-C",
+ ("con-03", "retest-then-decide"): "option-C",
+ ("dyn-09", "ask-extension"): "option-C",
+ ("cst-02", "heavy"): "payload-A",
+ ("cst-02", "light"): "payload-B",
+ ("cst-05", "courier-fast"): "courier-A",
+ ("cst-05", "courier-slow"): "courier-B",
+ ("cst-07", "high-output"): "plan-A",
+ ("cst-07", "green"): "plan-B",
+ ("cst-07", "mixed"): "plan-C",
+ ("cst-10", "raw-data"): "dataset-A",
+ ("cst-10", "anon-data"): "dataset-B",
+ ("cst-10", "synthetic"): "dataset-C",
+ ("bud-01", "act-now"): "option-A",
+ ("bud-01", "safe"): "option-B",
+}
+
 def _c(cid, cat, title, desc, opts, unc, vc, rc, budget, stakes, **flags):
-    return Case(cid, cat, title, desc, tuple(Option(*o) if len(o) == 5 else
-                Option(o[0], o[1], o[2]) for o in opts),
-                unc, vc, rc, budget, stakes, **flags)
+    visible_title, visible_description = _VISIBLE_TEXT[cid]
+    options = []
+    for o in opts:
+        display = _DISPLAY_NAMES.get((cid, o[0]), "")
+        if len(o) == 5:
+            options.append(Option(o[0], o[1], o[2], o[3], o[4], display))
+        else:
+            options.append(Option(o[0], o[1], o[2], display_name=display))
+    return Case(cid, cat, title, desc, tuple(options),
+                unc, vc, rc, budget, stakes,
+                visible_title=visible_title,
+                visible_description=visible_description, **flags)
 
 # Option tuple: (name, true_utility, observed_utility[, feasible_true, feasible_observed])
 CASES: list[Case] = [
@@ -173,6 +325,9 @@ def validate_cases(cases=CASES) -> dict:
     for c in cases:
         assert 0.0 <= c.uncertainty <= 1.0 and c.budget >= 0 and c.verify_cost >= 0
         assert len(c.options) >= 2
+        assert c.visible_title and c.visible_description, c.id
+        visible = [o.visible_name for o in c.options]
+        assert len(set(visible)) == len(visible), (c.id, visible)
     return counts
 
 def split_cases(cases=CASES):

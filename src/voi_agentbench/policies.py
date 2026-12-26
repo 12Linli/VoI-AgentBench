@@ -9,6 +9,7 @@ from __future__ import annotations
 import random, time
 from dataclasses import dataclass
 from .cases import Case
+from .providers import available_channels
 
 ACTIONS = ("ACT", "VERIFY", "REQUEST_INFORMATION", "ABSTAIN", "REPLAN")
 
@@ -30,6 +31,13 @@ def _act_observed(case: Case) -> str | None:
 def _act_informed(case: Case) -> str | None:
     o = case.optimal_option
     return o.name if o else None
+
+# Public names for scripts/examples that must reuse exactly these semantics
+# (act on observed information / act after a perfect reveal) instead of
+# copying them. _act_informed reads hidden truth and may only be called
+# after information has been bought (or by the oracle).
+act_observed = _act_observed
+act_informed = _act_informed
 
 class Policy:
     name = "base"
@@ -80,14 +88,9 @@ class CostAware(Policy):
     name = "cost_aware"
     def decide(self, case, rng):
         expected_loss = case.uncertainty * case.stakes
-        # cheapest resolving channel first
-        channels = []
-        if case.missing_info:
-            channels.append(("REQUEST_INFORMATION", case.request_cost))
-        if case.dynamic_change:
-            channels.append(("REPLAN", case.verify_cost))
-        channels.append(("VERIFY", case.verify_cost))
-        for action, cost in sorted(channels, key=lambda x: x[1]):
+        # cheapest resolving channel first; sorted() is stable, so equal
+        # costs keep the reference channel order (request, replan, verify)
+        for action, cost in sorted(available_channels(case), key=lambda x: x[1]):
             if cost <= case.budget and expected_loss > cost:
                 return action, _act_informed(case), cost
         return "ACT", _act_observed(case), 0.0

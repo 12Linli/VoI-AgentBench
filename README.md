@@ -33,7 +33,13 @@ uncertainty and limited computational/information budgets?
   **not** a model of real verification, which is noisy, partial, and can
   itself be wrong (see Limitations).
 - Deterministic stratified dev/test split (25/25, disjoint ids); prompts
-  expose only agent-visible fields (tested: no true utilities leak).
+  are built from an explicit allowlist observation (neutral visible
+  title/description and option display names, observed utilities,
+  conditions, channel costs, budget, abstention value). Internal authoring
+  annotations and hidden truth are never shown; invariance tests verify
+  the prompt does not change when hidden utilities/feasibility/annotations
+  change. Automated tests cannot prove the absence of all semantic
+  leakage, so visible text is also reviewed by hand.
 - Baselines: Random (seeded), Always Act, Always Verify (budget permitting),
   Rule-Based, Cost-Aware heuristic (verify iff uncertainty × stakes > cost,
   cheapest resolving channel first), Oracle (upper bound, pays no cost).
@@ -48,10 +54,15 @@ uncertainty and limited computational/information budgets?
 Pure Python ≥3.10 standard library; no dependencies, no API keys.
 
 ```bash
-python3 scripts/run_experiment.py 42     # writes results/ (seed 42)
-python3 scripts/audit_cases.py           # case-set quality audit (below)
+python3 scripts/run_experiment.py 42                    # writes results/ (seed 42)
+python3 scripts/run_experiment.py 42 --out-dir /tmp/out # or a temp directory
+python3 scripts/check_results.py --results-dir results  # recompute summary from rows
+python3 scripts/run_ablation.py                         # 2x2 ablation -> results/ablation/
+python3 scripts/audit_cases.py --strict                 # case-set quality audit (below)
+python3 scripts/export_cases.py --check                 # cases.jsonl in sync with cases.py
 python3 -m unittest discover -s tests -v
 python3 examples/quickstart.py           # shows an agent-visible prompt
+python3 examples/custom_policy.py        # minimal third-party policy example
 ```
 
 Or install the package (`voi-agentbench`, import name `voi_agentbench`):
@@ -77,12 +88,32 @@ Test split (n=25), from `results/summary.json`:
 Dev split (n=25): cost_aware accuracy 0.96, regret 0.744; always_verify
 0.96 / 0.896; rule_based 0.88 / 1.084; always_act 0.12 / 3.940; random
 0.36 / 3.004. Full per-case rows, failures, and charts:
-`results/per_case.csv`, `results/failures.json`, `results/summary.json`,
-`results/{accuracy,regret,cost}.svg`. Dataset: `datasets/cases.jsonl`.
+`results/per_case.csv`, `results/per_case_by_split.csv`,
+`results/failures.json`, `results/failures_by_split.json`,
+`results/summary.json`, `results/{accuracy,regret,cost}.svg`.
+Dataset: `datasets/cases.jsonl` (generated from `cases.py` by
+`scripts/export_cases.py`; it includes hidden truth for scoring and is not
+an agent-visible prompt).
+
+**Which per-case file recomputes which summary?** Each split (dev, test,
+all) is an independent run with the RNG reset per (split, policy), so the
+random policy's dev/test decisions cannot be recovered by filtering the
+all-split rows. Use `results/per_case_by_split.csv` (the actual dev and
+test runs, 150 + 150 rows) to recompute the dev/test summaries row by
+row, and `results/per_case.csv` (300 rows, split=all) for the all summary.
+`results/failures_by_split.json` / `results/failures.json` are the matching
+failure lists. `python3 scripts/check_results.py --results-dir results`
+verifies all of this without re-running any policy: uniqueness and split
+membership of (split, policy, case_id), every deterministic summary metric
+and bootstrap CI recomputed from the rows, and the failure sets. It fails
+on tampered, missing, duplicated or mislabelled rows; only wall-clock
+latency is exempt from comparison.
 
 Re-running `python3 scripts/run_experiment.py 42` reproduces every number
 above exactly (seeded policies and bootstrap); only the measured
 `mean_latency_s` fields vary between runs, as they are wall-clock timings.
+`summary.json` records the seed, package version, prompt version, split
+rule and generation command.
 
 **Reading these numbers honestly:** the case set is deliberately
 verification-stressing (the observed-best option is often wrong/infeasible),
@@ -92,13 +123,82 @@ perfect-reveal assumption, where verification can never mislead. With n=25
 per split, CIs are wide. These are sanity/baseline results for the
 framework, not evidence about real agents or LLMs.
 
+## Ablation: which channel vs when to buy
+
+CostAware differs from AlwaysVerify in two ways at once: it only buys when
+a heuristic threshold passes (`uncertainty * stakes > price`; equality
+does not buy) and it buys through the cheapest legal channel
+(REQUEST_INFORMATION when information is missing, REPLAN after a dynamic
+change, VERIFY otherwise). `python3 scripts/run_ablation.py` separates the
+two factors in a 2x2 design (output: `results/ablation/`), holding cases,
+costs, budgets, oracle, abstention value, infeasible penalty, perfect
+reveal and scoring fixed. The corner cells reproduce always_verify and
+cost_aware per case (tested).
+
+| channel / timing | dev mean info cost | dev mean regret | dev accuracy | test mean info cost | test mean regret | test accuracy |
+|---|---:|---:|---:|---:|---:|---:|
+| VERIFY only, buy whenever affordable | 0.796 | 0.896 | 24/25 | 1.096 | 1.096 | 25/25 |
+| VERIFY only, threshold | 0.756 | 0.856 | 24/25 | 0.800 | 0.800 | 25/25 |
+| Cheapest legal channel, buy whenever affordable | 0.684 | 0.784 | 24/25 | 0.920 | 0.920 | 25/25 |
+| Cheapest legal channel, threshold | 0.644 | 0.744 | 24/25 | 0.654 | 0.654 | 25/25 |
+
+On the test split both paths from the top-left to the bottom-right cell
+save the same total mean regret (1.096 - 0.654 = 0.442), but the
+decomposition depends on order: adding the threshold first saves
+0.296, then opening the cheaper channels saves a further 0.146; opening
+the channels first saves 0.176, then the threshold saves 0.266. On dev
+the split differs again (threshold-first: 0.040 then 0.112;
+channels-first: 0.112 then 0.040). Accuracy is unchanged across cells
+(dev 24/25, test 25/25) and constraint violations are zero throughout, so
+here the two factors trade purely in information cost. These are 25-case
+synthetic splits under a perfect-reveal assumption: they do not support
+claims about real model behaviour, statistical significance, or general
+optimality of either factor.
+
+## Submitting a custom policy
+
+A custom policy receives only the agent-visible observation dict
+(`voi_agentbench.providers.observation`) — never the `Case` object with
+hidden truth — and returns `(action, display_name_or_None)`: `ACT` with a
+display name, an offered/affordable information channel
+(`VERIFY` / `REQUEST_INFORMATION` / `REPLAN`, after which the harness
+reveals the truth and acts optimally, deducting the cost), or `ABSTAIN`.
+Minimal runnable example (`examples/custom_policy.py`):
+
+```python
+def my_policy(obs):
+    channels = [c for c in obs["information_channels"] if c["affordable"]]
+    if channels and obs["uncertainty"] > 0.6:
+        cheapest = min(channels, key=lambda c: c["cost"])
+        return cheapest["action"], None
+    candidates = [o for o in obs["options"] if o["feasible_observed"]]
+    best = max(candidates,
+               key=lambda o: o["observed_utility"]
+               if o["observed_utility"] is not None else 0.0,
+               default=None)
+    if best is None or (best["observed_utility"] is not None
+                        and best["observed_utility"] <= 0):
+        return "ABSTAIN", None
+    return "ACT", best["name"]
+```
+
+`python3 examples/custom_policy.py` evaluates it on both splits
+(dev 21/25, mean regret 1.084; test 25/25, mean regret 0.654).
+To contribute a case instead, include the case id, split, policy, seed and
+a minimal reproduction in your report.
+
 ## Real-model evaluation (not yet run)
 
-`src/voi_agentbench/providers.py` defines the provider interface and prompt
-builder. No provider is configured; `UnconfiguredProvider` raises rather than
-fabricating responses. To evaluate a real model, inject an authorised
-provider and record its returned token counts; until then token metrics stay
-N/A. No paid API was called in phase 1.
+`src/voi_agentbench/providers.py` defines the provider interface, the
+allowlist observation and the prompt builder (prompt version 2: neutral
+visible text and display names replaced internal annotations that could
+hint at the answer; do not mix model evaluations across prompt versions —
+offline baseline numbers are unaffected because policies do not read
+prompts). No provider is configured; `UnconfiguredProvider` raises rather
+than fabricating responses, token consumption stays `null`, and no model
+leaderboard is generated without model results. To evaluate a real model,
+inject an authorised provider and record its returned token counts; until
+then token metrics stay N/A. No paid API was called in phase 1.
 
 ## Case-set quality audit
 
